@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGINX | Container Infrastructure</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#080d18;
+  color:#e8edf7;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+.container{max-width:850px;width:100%;text-align:center}
+.tag{
+  display:inline-block;
+  padding:9px 18px;
+  border:1px solid #244c50;
+  border-radius:30px;
+  color:#54e0b5;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:30px;
+}
+h1{font-size:clamp(38px,7vw,68px);margin-bottom:18px}
+h1 span{color:#35d6aa}
+.subtitle{color:#9ba8bd;font-size:18px;line-height:1.7}
+.line{width:70px;height:3px;background:#35d6aa;margin:30px auto}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:40px;
+}
+.card{
+  background:#111b2c;
+  border:1px solid #25364c;
+  padding:25px 12px;
+  border-radius:12px;
+}
+.card h3{color:#35d6aa;margin-bottom:10px;font-size:16px}
+.card p{color:#aab5c7;font-size:13px}
+.status{color:#54e0b5;margin-top:35px;font-size:13px}
+footer{color:#68778e;font-size:12px;margin-top:55px}
+@media(max-width:550px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="container">
+  <div class="tag">CONTAINER INFRASTRUCTURE</div>
+  <h1>Powered by <span>NGINX</span></h1>
+  <p class="subtitle">
+    Lightweight. Reliable. High Performance.<br>
+    Delivering web experiences through containerized infrastructure.
+  </p>
+  <div class="line"></div>
+  <section class="grid">
+    <div class="card">
+      <h3>Web Server</h3>
+      <p>NGINX Engine</p>
+    </div>
+    <div class="card">
+      <h3>Platform</h3>
+      <p>Docker Container</p>
+    </div>
+    <div class="card">
+      <h3>Deployment</h3>
+      <p>Port 8081 → 80</p>
+    </div>
+  </section>
+  <p class="status">● SYSTEM ONLINE &nbsp; | &nbsp; SERVICE RUNNING</p>
+  <footer>SHARANJEET KAUR | DEVOPS ENGINEERING</footer>
+</main>
+</body>
+</html>
