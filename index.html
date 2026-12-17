@@ -1,82 +1,774 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NGINX | Container Infrastructure</title>
+<title>Urban Edge Construction Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:Arial,sans-serif;
-  background:#080d18;
-  color:#e8edf7;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
+:root {
+  --dark: #111916;
+  --lime: #c7e36b;
+  --light: #f4f2ec;
+  --grey: #aeb7b0;
 }
-.container{max-width:850px;width:100%;text-align:center}
-.tag{
-  display:inline-block;
-  padding:9px 18px;
-  border:1px solid #244c50;
-  border-radius:30px;
-  color:#54e0b5;
-  font-size:12px;
-  letter-spacing:2px;
-  margin-bottom:30px;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
-h1{font-size:clamp(38px,7vw,68px);margin-bottom:18px}
-h1 span{color:#35d6aa}
-.subtitle{color:#9ba8bd;font-size:18px;line-height:1.7}
-.line{width:70px;height:3px;background:#35d6aa;margin:30px auto}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin-top:40px;
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--light);
+  color: var(--dark);
 }
-.card{
-  background:#111b2c;
-  border:1px solid #25364c;
-  padding:25px 12px;
-  border-radius:12px;
+
+a {
+  text-decoration: none;
+  color: inherit;
 }
-.card h3{color:#35d6aa;margin-bottom:10px;font-size:16px}
-.card p{color:#aab5c7;font-size:13px}
-.status{color:#54e0b5;margin-top:35px;font-size:13px}
-footer{color:#68778e;font-size:12px;margin-top:55px}
-@media(max-width:550px){
-  .grid{grid-template-columns:1fr}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+  background: var(--dark);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav {
+  min-height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: Manrope;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--lime);
+}
+
+.logo span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--lime);
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
+  background: var(--lime);
+  color: var(--dark);
+  font-weight: 700;
+  border: 1px solid var(--lime);
+  transition: .3s;
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--lime);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+  linear-gradient(90deg, rgba(10,18,14,.95), rgba(10,18,14,.35)),
+  url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+
+.hero-content {
+  max-width: 750px;
+  padding: 80px 0;
+}
+
+.tag {
+  color: var(--lime);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: Manrope;
+  font-size: clamp(48px, 8vw, 90px);
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  color: var(--lime);
+}
+
+.hero p {
+  max-width: 550px;
+  color: #d5ddd7;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* STATS */
+
+.stats {
+  background: var(--lime);
+  padding: 30px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat h2 {
+  font-family: Manrope;
+  font-size: 32px;
+}
+
+.stat p {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 100px 0;
+}
+
+.section-title {
+  font-family: Manrope;
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 1.1;
+  margin: 15px 0 25px;
+}
+
+.section-text {
+  color: #69736c;
+  line-height: 1.8;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  min-height: 400px;
+  object-fit: cover;
+}
+
+/* SERVICES */
+
+.services {
+  background: #e9e8e0;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 45px;
+}
+
+.service-card {
+  background: var(--dark);
+  color: white;
+  padding: 35px;
+  min-height: 260px;
+  transition: .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.service-card .number {
+  color: var(--lime);
+  font-size: 12px;
+}
+
+.service-card h3 {
+  font-family: Manrope;
+  font-size: 22px;
+  margin: 35px 0 15px;
+}
+
+.service-card p {
+  color: var(--grey);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* PROJECTS */
+
+.projects {
+  background: var(--dark);
+  color: white;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+}
+
+.project {
+  min-height: 350px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: end;
+  padding: 30px;
+  position: relative;
+}
+
+.project:first-child {
+  grid-row: span 2;
+  min-height: 720px;
+  background-image:
+  linear-gradient(transparent,rgba(0,0,0,.8)),
+  url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85");
+}
+
+.project:nth-child(2) {
+  background-image:
+  linear-gradient(transparent,rgba(0,0,0,.8)),
+  url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85");
+}
+
+.project:nth-child(3) {
+  background-image:
+  linear-gradient(transparent,rgba(0,0,0,.8)),
+  url("https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85");
+}
+
+.project h3 {
+  font-family: Manrope;
+  font-size: 27px;
+}
+
+/* PROCESS */
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.step {
+  border-top: 2px solid var(--lime);
+  padding-top: 20px;
+}
+
+.step h2 {
+  color: #809b42;
+  font-size: 35px;
+}
+
+.step h3 {
+  margin: 15px 0;
+  font-family: Manrope;
+}
+
+.step p {
+  color: #69736c;
+  font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+  background: #e9e8e0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+form {
+  display: grid;
+  gap: 18px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #c4c9c0;
+  background: transparent;
+  font-family: inherit;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #819b42;
+}
+
+textarea {
+  min-height: 120px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#message-status {
+  color: #567022;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #0b100e;
+  color: white;
+  padding: 35px 0;
+  text-align: center;
+}
+
+footer p {
+  color: var(--grey);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+  .nav-links {
+    gap: 12px;
+    font-size: 11px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats-grid,
+  .process-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project:first-child {
+    grid-row: auto;
+    min-height: 400px;
+  }
+}
+
+@media(max-width: 480px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 15px 0;
+    gap: 15px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .service-grid,
+  .stats-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .hero {
+    min-height: 600px;
+  }
 }
 </style>
 </head>
+
 <body>
-<main class="container">
-  <div class="tag">CONTAINER INFRASTRUCTURE</div>
-  <h1>Powered by <span>NGINX</span></h1>
-  <p class="subtitle">
-    Lightweight. Reliable. High Performance.<br>
-    Delivering web experiences through containerized infrastructure.
-  </p>
-  <div class="line"></div>
-  <section class="grid">
-    <div class="card">
-      <h3>Web Server</h3>
-      <p>NGINX Engine</p>
+
+<!-- NAVBAR -->
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">
+        URBAN EDGE
+        <span>CONSTRUCTION COMPANY</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="btn">Get Started ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="tag">BUILDING WITH PURPOSE</div>
+
+      <h1>
+        Building <span>Beyond</span><br>
+        Boundaries.
+      </h1>
+
+      <p>
+        We transform ideas into exceptional spaces.
+        Urban Edge Construction delivers modern design,
+        quality craftsmanship and reliable construction
+        solutions.
+      </p>
+
+      <a href="#projects" class="btn">Explore Projects ↗</a>
     </div>
-    <div class="card">
-      <h3>Platform</h3>
-      <p>Docker Container</p>
+  </div>
+</section>
+
+<!-- STATS -->
+
+<div class="stats">
+  <div class="container stats-grid">
+
+    <div class="stat">
+      <h2>01</h2>
+      <p>One Dedicated Team</p>
     </div>
-    <div class="card">
-      <h3>Deployment</h3>
-      <p>Port 8081 → 80</p>
+
+    <div class="stat">
+      <h2>100%</h2>
+      <p>Quality Commitment</p>
     </div>
-  </section>
-  <p class="status">● SYSTEM ONLINE &nbsp; | &nbsp; SERVICE RUNNING</p>
-  <footer>SHARANJEET KAUR | DEVOPS ENGINEERING</footer>
+
+    <div class="stat">
+      <h2>360°</h2>
+      <p>Project Solutions</p>
+    </div>
+
+    <div class="stat">
+      <h2>∞</h2>
+      <p>Creative Possibilities</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Modern architectural interior">
+    </div>
+
+    <div>
+      <div class="tag">WHO WE ARE</div>
+
+      <h2 class="section-title">
+        We Build More Than Structures.
+      </h2>
+
+      <p class="section-text">
+        Urban Edge Construction is committed to creating
+        beautiful, functional and durable spaces.
+
+        From residential buildings to commercial developments,
+        we combine modern architectural thinking with
+        professional construction practices.
+
+        Our goal is simple: deliver quality that lasts.
+      </p>
+
+      <br><br>
+
+      <a href="#contact" class="btn">Discover More ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="tag">OUR EXPERTISE</div>
+
+    <h2 class="section-title">
+      Construction Solutions<br>For Every Vision.
+    </h2>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="number">01 / DESIGN</div>
+        <h3>Architectural Design</h3>
+        <p>Modern architectural concepts with smart layouts and functional spaces.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="number">02 / BUILD</div>
+        <h3>Building Construction</h3>
+        <p>Residential and commercial construction with attention to quality.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="number">03 / RENOVATE</div>
+        <h3>Renovation</h3>
+        <p>Transform existing spaces with modern upgrades and professional finishing.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="number">04 / INTERIOR</div>
+        <h3>Interior Finishing</h3>
+        <p>Beautiful interiors, premium materials and carefully selected finishes.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="number">05 / MANAGE</div>
+        <h3>Project Management</h3>
+        <p>Planning, coordination and project execution from start to completion.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="number">06 / CONSULT</div>
+        <h3>Consultation</h3>
+        <p>Professional guidance to help plan your next construction project.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+  <div class="container">
+
+    <div class="tag">OUR PORTFOLIO</div>
+
+    <h2 class="section-title">
+      Designed To Inspire.<br>Built To Last.
+    </h2>
+
+    <div class="project-grid">
+
+      <div class="project">
+        <div>
+          <div class="tag">RESIDENTIAL</div>
+          <h3>Modern Luxury Residence</h3>
+        </div>
+      </div>
+
+      <div class="project">
+        <div>
+          <div class="tag">INTERIOR DESIGN</div>
+          <h3>Contemporary Living</h3>
+        </div>
+      </div>
+
+      <div class="project">
+        <div>
+          <div class="tag">ARCHITECTURE</div>
+          <h3>Urban Retreat</h3>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section>
+  <div class="container">
+
+    <div class="tag">OUR PROCESS</div>
+
+    <h2 class="section-title">
+      From First Idea To Final Delivery.
+    </h2>
+
+    <div class="process-grid">
+
+      <div class="step">
+        <h2>01</h2>
+        <h3>Discover</h3>
+        <p>Understanding your vision, requirements and project goals.</p>
+      </div>
+
+      <div class="step">
+        <h2>02</h2>
+        <h3>Plan</h3>
+        <p>Creating a clear strategy and structured project plan.</p>
+      </div>
+
+      <div class="step">
+        <h2>03</h2>
+        <h3>Build</h3>
+        <p>Executing the project with quality and professional care.</p>
+      </div>
+
+      <div class="step">
+        <h2>04</h2>
+        <h3>Deliver</h3>
+        <p>Completing the project and bringing your vision to life.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+
+    <div>
+      <div class="tag">GET IN TOUCH</div>
+
+      <h2 class="section-title">
+        Let's Build Something Great.
+      </h2>
+
+      <p class="section-text">
+        Have a construction project in mind?
+        Contact Urban Edge Construction and
+        let's discuss your vision.
+      </p>
+
+      <br>
+
+      <p><strong>Email:</strong> hello@urbanedgeconstruction.com</p>
+      <br>
+      <p><strong>Phone:</strong> +91 00000 00000</p>
+      <br>
+      <p><strong>Location:</strong> Your City, India</p>
+    </div>
+
+    <form id="contact-form">
+
+      <input type="text" placeholder="Your Name" required>
+
+      <input type="email" placeholder="Email Address" required>
+
+      <input type="tel" placeholder="Phone Number">
+
+      <select required>
+        <option value="">Select Project Type</option>
+        <option>Residential Construction</option>
+        <option>Commercial Construction</option>
+        <option>Renovation</option>
+        <option>Interior Design</option>
+        <option>Consultation</option>
+      </select>
+
+      <textarea placeholder="Tell us about your project..." required></textarea>
+
+      <button type="submit" class="btn">Send Enquiry ↗</button>
+
+      <p id="message-status"></p>
+
+    </form>
+
+  </div>
+</section>
+
 </main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+    <h2 class="logo">URBAN EDGE</h2>
+    <p>CONSTRUCTION COMPANY</p>
+    <br>
+    <p>Building Beyond Boundaries.</p>
+    <p>© <span id="year"></span> Urban Edge Construction. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("contact-form").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("message-status").textContent =
+    "Thank you! Your enquiry form is working in demo mode.";
+
+  this.reset();
+});
+</script>
+
 </body>
 </html>
