@@ -1,10 +1,7 @@
 
-mkdir -p docs
-
-cat > docs/docker-commands.md <<'EOF'
 # Docker Hands-on Lab
 
-Practical Docker commands executed during container and image management.
+Practical Docker commands executed during image building, container management, port mapping, and Dockerfile configuration.
 
 ## 1. List Docker Images
 
@@ -88,3 +85,52 @@ docker images
 
 ---
 
+# Docker Build and Container Execution
+
+## 14. Docker Build Help
+
+```bash
+docker build --help
+```
+
+## 15. Build Docker Image Using Buildx
+
+```bash
+docker buildx build .
+```
+
+## 16. Build and Tag Custom Image
+
+```bash
+docker buildx build -t test-image .
+docker build -t test-image:latest .
+```
+
+## 17. Run Docker Containers
+
+```bash
+docker run -d test-image2:latest .
+docker run -d test-image:latest .
+```
+
+## 18. Start Docker Container
+
+```bash
+docker start b7ee07824823
+```
+
+## 19. Access Container Using Exec
+
+```bash
+docker exec -it b7ee07824823 bash
+docker exec -it bcd9687f2c2 bash
+```
+
+## 20. Dockerfile Instructions Practice
+
+```dockerfile
+FROM nginx:latest
+RUN pwd
+RUN apt update
+RUN apt install nano -y
+```
