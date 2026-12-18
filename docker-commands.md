@@ -1,4 +1,3 @@
-
 # Docker Hands-on Lab
 
 Practical Docker commands executed during image building, container management, port mapping, and Dockerfile configuration.
@@ -126,7 +125,11 @@ docker exec -it b7ee07824823 bash
 docker exec -it bcd9687f2c2 bash
 ```
 
-## 20. Dockerfile Instructions Practice
+---
+
+# Dockerfile Instructions Practice
+
+## 20. Dockerfile – FROM and RUN
 
 ```dockerfile
 FROM nginx:latest
@@ -134,3 +137,36 @@ RUN pwd
 RUN apt update
 RUN apt install nano -y
 ```
+
+## 21. Dockerfile – ADD Instruction
+
+```dockerfile
+FROM nginx:latest
+
+RUN pwd
+
+RUN apt update
+
+RUN apt install -y
+
+ADD index.html /usr/share/nginx/html/
+
+ADD https://devopsinsiders.com/assets/logo-dark.png /usr/src/things/
+```
+
+## 22. Build Docker Image Using Buildx
+
+```bash
+docker buildx build .
+```
+
+### Build Output
+
+- Dockerfile loaded successfully.
+- Nginx base image loaded.
+- RUN pwd executed successfully.
+- RUN apt update executed successfully.
+- RUN apt install -y executed successfully (no package specified).
+- Local index.html added to Nginx web directory.
+- Remote logo-dark.png downloaded.
+- Docker image build completed successfully.
